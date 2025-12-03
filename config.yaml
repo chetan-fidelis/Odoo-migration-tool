@@ -1,0 +1,61 @@
+# Odoo Migration Configuration (13 -> 18)
+
+# Source Odoo 13 Database
+source:
+  host: localhost
+  port: 5432
+  database: odoo13_db
+  user: odoo
+  password: odoo_password
+
+# Target Odoo 18 Database
+target:
+  host: localhost
+  port: 5432
+  database: odoo18_db
+  user: odoo
+  password: odoo_password
+
+# Migration Settings
+migration:
+  backup_before_migration: true
+  backup_path: ./backups
+  log_path: ./logs
+  dry_run: false
+  parallel_workers: 4
+  chunk_size: 1000
+
+# Modules to Migrate
+modules:
+  include_all: false
+  custom_modules:
+    - custom_module_1
+    - custom_module_2
+  exclude_modules:
+    - web_unsupported_module
+
+# Data Migration Options
+data_migration:
+  migrate_users: true
+  migrate_partners: true
+  migrate_products: true
+  migrate_sales: true
+  migrate_purchases: true
+  migrate_accounting: true
+  migrate_inventory: true
+  migrate_custom_data: true
+
+# Code Migration
+code_migration:
+  convert_python_code: true
+  update_xml_manifests: true
+  migrate_views: true
+  migrate_workflows: true
+  migrate_security_rules: true
+
+# Validation
+validation:
+  run_pre_migration_checks: true
+  run_post_migration_checks: true
+  validate_data_integrity: true
+  compare_record_counts: true
